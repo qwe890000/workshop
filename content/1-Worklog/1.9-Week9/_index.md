@@ -1,16 +1,40 @@
 ---
 title: "Week 9 Worklog"
-date: 2026-01-01
-weight: 9
+date: 2024-01-01
+weight: 1
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
+{{% /notice %}}
+
+### Week 9 Objectives:
+
+* Set up Hybrid DNS with Route53
+* AWS CLI on EC2
+* Join HA Web Application deployment Workshop
 
 ### Tasks to be carried out this week:
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - Participating in an event at the company office. | 15/06/2026 | 15/06/2026 | |
-| 3 | - Participating in the "Deploying Highly Available Web Applications" Workshop. | 16/06/2026 | 16/06/2026 | https://cloudjourney.awsstudygroup.com |
-| 4 | - Learning to set up hybrid DNS between Local and Amazon VPC with Amazon Route53. | 17/06/2026 | 17/06/2026 | |
-| 5 | - Learning how to use the AWS CLI in an EC2 environment (Windows/Ubuntu). | 18/06/2026 | 18/06/2026 | |
-| 6 | - Practicing domain name configuration on Route53. | 19/06/2026 | 19/06/2026 | |
+| 2   | - Learn about Hybrid DNS with Route53: <br>&emsp; + Create Hosted Zone <br>&emsp; + DNS resolution | 13/06/2026 | 13/06/2026 | <https://000010.awsstudygroup.com/> |
+| 3   | - Practice AWS CLI on EC2: <br>&emsp; + Install AWS CLI <br>&emsp; + Configure credentials | 14/06/2026 | 14/06/2026 | <https://000011.awsstudygroup.com/> |
+| 4   | - Practice AWS CLI: <br>&emsp; + S3 commands <br>&emsp; + EC2 commands | 15/06/2026 | 15/06/2026 | <https://000011.awsstudygroup.com/> |
+| 5   | - Join Workshop: <br>&emsp; + Deploy HA Web Application <br>&emsp; + Application Load Balancer | 16/06/2026 | 17/06/2026 | <https://000006.awsstudygroup.com/> |
+| 6   | - Continue Workshop: <br>&emsp; + Auto Scaling <br>&emsp; + Multi-AZ | 18/06/2026 | 19/06/2026 | <https://000006.awsstudygroup.com/> |
+
+
+### Week 9 Achievements:
+
+* Set up Hybrid DNS with Route53:
+  * Created Public and Private Hosted Zone
+  * Configured DNS resolution between on-premises and AWS
+* Became proficient with AWS CLI on EC2:
+  * Installed and configured AWS CLI
+  * Used S3 commands, EC2 commands
+* Joined HA Web Application deployment Workshop:
+  * Deployed Application Load Balancer
+  * Configured Auto Scaling Group
+  * Set up Multi-AZ deployment

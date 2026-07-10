@@ -1,18 +1,39 @@
 ---
 title: "Các bài blogs đã dịch"
-date: 2026-01-01
+date: 2024-01-01
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+{{% /notice %}}
 
-Tại đây liệt kê các blogs mà mình đã tìm hiểu và dịch trong quá trình thực tập, xoay quanh chủ đề kiến trúc serverless, ứng dụng GenAI trên AWS, và tự động hóa hạ tầng:
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50;">
 
-###  [Blog 1 - Xây dựng hệ thống Thần Số Học (LunaGENZ) trên kiến trúc Serverless AWS kết hợp GenAI](3.1-Blog1/)
-Bài viết ghi lại quá trình team xây dựng LunaGENZ – hệ thống dùng AI luận giải Thần số học cá nhân hóa – trên kiến trúc serverless (Next.js/Amplify, API Gateway, Lambda, DynamoDB). Nội dung tập trung vào lý do chọn serverless để tối ưu chi phí, cách xử lý timeout khi gọi AI bằng Amazon SQS, lý do chọn Claude 3 Haiku qua Amazon Bedrock, cùng các thực hành về bảo mật (Secrets Manager) và CI/CD.
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Các bài Blogs đã dịch</h2>
 
-###  [Blog 2 - Cara tiên phong ứng dụng AI chuyên biệt cho các công ty môi giới bảo hiểm doanh nghiệp với AWS](3.2-Blog2/)
-Bài viết giới thiệu Cara, một giải pháp AI-native trên AWS giúp tự động hóa các quy trình back-office cho công ty môi giới bảo hiểm. Bài viết phân tích vì sao AI phổ thông không đủ trong lĩnh vực bảo hiểm, kiến trúc dựa trên Amazon EKS (điều phối, cách ly theo tenant) và Amazon Bedrock (inference AI), cũng như các kết quả đo lường được về thời gian tiết kiệm và tốc độ onboard khách hàng.
+<p style="margin-bottom: 1.5rem;">Tại đây sẽ là phần liệt kê, giới thiệu các blogs mà các bạn đã dịch.</p>
 
-###  [Blog 3 - Tự động hóa việc Provision Oracle Database@AWS bằng Terraform](3.3-Blog3/)
-Bài viết tóm tắt cách dùng Terraform (Infrastructure as Code) để tự động hóa việc khởi tạo Oracle Database@AWS (ODB@AWS), bao gồm ODB Network, Exadata Infrastructure, VM Cluster và ODB Peering Connection. Bài viết cũng nêu rõ các điều kiện tiên quyết (onboarding với Oracle, liên kết tài khoản AWS-OCI) và lợi ích của IaC so với thao tác thủ công qua Console.
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.1-Blog1/" style="color: #2c3e50; text-decoration: none;">Blog 1 - Provision Oracle Database@AWS resources using Terraform</a>
+  </h3>
+  <p style="margin-bottom: 0;">Blog này hướng dẫn cách tự động hóa việc triển khai các tài nguyên Oracle Database@AWS bằng Infrastructure as Code với Terraform. Bạn sẽ tìm hiểu cách provision ODB Network, Oracle Exadata Infrastructure, Exadata VM Cluster, Autonomous VM Cluster và ODB Peering Connection. Bài viết tập trung vào việc áp dụng Terraform để chuẩn hóa quy trình, giảm lỗi thủ công và tăng tốc độ triển khai hạ tầng Oracle trên AWS.</p>
+</div>
+
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.2-Blog2/" style="color: #2c3e50; text-decoration: none;">Blog 2 - Cara pioneers domain-specific AI for enterprise insurance brokerages with AWS</a>
+  </h3>
+  <p style="margin-bottom: 0;">Blog này giới thiệu cách Cara xây dựng nền tảng AI chuyên ngành (domain-specific AI) dành cho các công ty môi giới bảo hiểm doanh nghiệp trên AWS. Bài viết phân tích kiến trúc sử dụng Amazon EKS và Amazon Bedrock, cách giải quyết bài toán tự động hóa back-office, bảo mật dữ liệu, cũng như các kết quả kinh doanh thực tế như tiết kiệm thời gian và tăng hiệu quả vận hành.</p>
+</div>
+
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.3-Blog3/" style="color: #2c3e50; text-decoration: none;">Blog 3 - Xây dựng LunaGENZ – Hệ thống Thần Số Học cá nhân hóa trên Serverless AWS kết hợp Generative AI</a>
+  </h3>
+  <p style="margin-bottom: 0;">Bài viết ghi lại quá trình team xây dựng LunaGENZ – hệ thống dùng AI luận giải Thần số học cá nhân hóa – trên kiến trúc serverless (Next.js/Amplify, API Gateway, Lambda, DynamoDB). Nội dung tập trung vào lý do chọn serverless để tối ưu chi phí, cách xử lý timeout khi gọi AI bằng Amazon SQS, lý do chọn Claude 3 Haiku qua Amazon Bedrock, cùng các thực hành về bảo mật (Secrets Manager) và CI/CD.</p>
+</div>
+
+</div>

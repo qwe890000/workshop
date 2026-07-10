@@ -1,65 +1,270 @@
 ---
 title: "Proposal"
-date: 2026-04-18
+date: 2024-01-01
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
+{{% /notice %}}
 
-# LunaGenZ - Serverless Numerology Web Application
-## Automated Numerology Application System on AWS Serverless Platform
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50;">
 
-### 1. Project Overview
-LunaGenZ is a Numerology application platform built for young audiences, allowing users to look up personalized metrics based on their date of birth and full name. The system automatically generates a detailed report in PDF format and sends it directly via email to the user.
+<h1 style="font-size: 2rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 0.75rem; color: #2c3e50;">LunaGenZ - Serverless Numerology Web Application</h1>
+<p style="font-size: 1.25rem; font-weight: 500; color: #7f8c8d; margin-top: 0; margin-bottom: 2rem;">Automated Numerology Application System on AWS Serverless Platform</p>
 
-To ensure flexibility, stability, and cost optimization for the MVP (Minimum Viable Product) phase, the platform adopts a **100% AWS Serverless** architecture and utilizes a powerful internal PDF generation technology instead of relying on third-party Generative AI services.
+---
 
-### 2. Problem Statement & Solution
-#### Current Problem
-There are many fortune-telling and numerology applications in the current market, but most require users to pay upfront or feature a design that is not friendly to the young customer base (Gen Z). Initially, the team planned to use Generative AI (such as Amazon Bedrock) to generate personalized reports. However, integrating LLMs (Large Language Models) poses risks of uncontrollable costs for an MVP project and increases latency during report generation.
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">1. Project Overview</h2>
 
-#### Technical Solution (Fallback Strategy)
-LunaGenZ decided to pivot to building a robust internal PDF generation system (Internal PDF Generation). This solution uses an entirely Serverless Event-Driven architecture:
-- **Frontend (Next.js)** is fully hosted on AWS Amplify.
-- **Amazon API Gateway** and **AWS Lambda (Node.js)** handle the numerology calculation logic and PDF initialization.
-- **Amazon DynamoDB** stores request information and metadata.
-- **Amazon S3** stores the static PDF report files after they are generated.
-- **Amazon SES** automatically sends an email with the report attached to the user's inbox.
+<p style="margin-bottom: 1rem;">LunaGenZ is a Numerology application platform built <strong>for Gen Z</strong>, allowing users to look up personalized numbers based on their birthdate and full name. The system automatically generates detailed PDF reports and sends them directly via email.</p>
 
-### 3. Benefits and ROI
-The strategy of using an internal PDF generator provides a highly stable system (zero cost for third-party AI API calls), fast response times, and 100% control over the output report format. The Serverless architecture allows the system to handle heavy loads, automatically scaling when there is a large number of simultaneous lookups (e.g., during a TikTok trend), while keeping the initial infrastructure cost close to $0 by effectively leveraging the Free Tier.
+<p style="margin-bottom: 1rem;">To ensure <strong>flexibility</strong>, <strong>stability</strong>, and <strong>cost optimization</strong> during the MVP phase, the platform uses 100% AWS Serverless architecture and an internal PDF generation solution instead of relying on third-party Generative AI services.</p>
 
-### 4. Solution Architecture
+---
 
-#### AWS Services Used
-- **AWS Amplify:** Hosting for the Next.js web app with automated CI/CD features, allowing rapid deployment of new Frontend versions.
-- **Amazon API Gateway:** Acts as the gateway receiving HTTP requests from the Frontend.
-- **AWS Lambda:** Runs logic processing functions (Node.js) that calculate numerology numbers, render the PDF file, and trigger the email workflow.
-- **Amazon DynamoDB:** High-speed NoSQL database storing customer lookup history.
-- **Amazon S3:** Ideal Object Storage for securely storing static PDF report files after export.
-- **Amazon SES (Simple Email Service):** Automated email service quickly attaching PDF reports for customers.
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">2. Problem Statement & Solution</h2>
 
-#### Workflow
-1. The customer enters their **Full Name** and **Date of Birth** on the Next.js interface.
-2. The Frontend calls the API pushing data through **Amazon API Gateway**.
-3. **AWS Lambda Function** receives the request, calculates personal metrics, and calls the PDF library to render the report.
-4. The request payload is recorded in **Amazon DynamoDB**.
-5. The successfully generated PDF file is directly pushed to the **Amazon S3 Bucket**.
-6. Lambda calls **Amazon SES** to schedule and send an email containing the report to the user.
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">Current Problem</h3>
 
-### 5. Budget Estimation & Costs
-Since the system is structured 100% on Serverless, the monthly maintenance budget in the first year (MVP phase) is extremely low thanks to leveraging the AWS Free Tier:
-- **AWS Lambda:** Up to 1 million requests/month ($0)
-- **Amazon API Gateway:** 1 million REST API calls/month ($0)
-- **Amazon DynamoDB:** 25GB storage, 25 WCU/RCU ($0)
-- **Amazon S3:** 5GB Standard storage ($0)
-- **Amazon SES:** 62,000 emails/month (if requested from EC2/Lambda) ($0)
-- **AWS Amplify:** 1000 build minutes/month, 5GB storage ($0)
+<p style="margin-bottom: 1rem;">The market offers many numerology and fortune-telling apps, but most require upfront payment or are not designed for a young audience such as Gen Z. <strong>Initially</strong>, the team planned to use Generative AI like Amazon Bedrock for personalized reports. However, integrating LLMs creates <strong>uncontrollable cost risks</strong> for an MVP and <strong>increases latency</strong>.</p>
 
-**Estimated total cost:** ~$0/month in the initial phase (MVP capacity proving phase).
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">Technical Solution (Fallback Strategy)</h3>
 
-### 6. Risk Assessment
-- **Risk 1:** Amazon SES email sending trust is limited in Sandbox mode.
-  - *Mitigation:* Submit a request to AWS Support to exit Sandbox mode and verify the Domain before officially launching the system to the public.
-- **Risk 2:** "Cold Start" issue of AWS Lambda when there are no users for a long time, slowing down PDF export speed.
-  - *Mitigation:* Optimize Node.js code, use lightweight PDF generation libraries, and set Provisioned Concurrency if necessary during the scaling phase.
+<p style="margin-bottom: 1rem;">LunaGenZ decided to <strong>pivot</strong> to a robust internal PDF generation system. The solution uses a fully Serverless Event-Driven architecture:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+  <thead style="background-color: #3498db; color: white;">
+    <tr>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Component</th>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Technology</th>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Purpose</th>
+    </tr>
+  </thead>
+  <tbody style="background-color: #f8f9fa;">
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Frontend</strong></td>
+      <td style="padding: 0.875rem;">Next.js + AWS Amplify</td>
+      <td style="padding: 0.875rem;">User interface</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>API Layer</strong></td>
+      <td style="padding: 0.875rem;">Amazon API Gateway</td>
+      <td style="padding: 0.875rem;">Receive HTTP requests</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Compute</strong></td>
+      <td style="padding: 0.875rem;">AWS Lambda (Node.js)</td>
+      <td style="padding: 0.875rem;">Process logic, generate PDF</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Database</strong></td>
+      <td style="padding: 0.875rem;">Amazon DynamoDB</td>
+      <td style="padding: 0.875rem;">Store request metadata</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Storage</strong></td>
+      <td style="padding: 0.875rem;">Amazon S3</td>
+      <td style="padding: 0.875rem;">Store PDF files</td>
+    </tr>
+    <tr style="background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Email</strong></td>
+      <td style="padding: 0.875rem;">Amazon SES</td>
+      <td style="padding: 0.875rem;">Send automated emails</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">3. Benefits and Return on Investment</h2>
+
+<p style="margin-bottom: 1rem;">The internal PDF generation strategy delivers core benefits:</p>
+
+<ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #27ae60; font-weight: bold;">✓</span>
+    <strong>$0 cost</strong> for third-party AI API calls
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #27ae60; font-weight: bold;">✓</span>
+    <strong>Fast response time</strong> because there is no LLM dependency
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #27ae60; font-weight: bold;">✓</span>
+    <strong>100% control</strong> over report output format
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #27ae60; font-weight: bold;">✓</span>
+    <strong>Automatic scaling</strong> when many users query at the same time
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #27ae60; font-weight: bold;">✓</span>
+    <strong>Near $0 initial cost</strong> thanks to the AWS Free Tier
+  </li>
+</ul>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">4. Solution Architecture</h2>
+
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">AWS Services Used</h3>
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+  <thead style="background-color: #3498db; color: white;">
+    <tr>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Service</th>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Role</th>
+    </tr>
+  </thead>
+  <tbody style="background-color: #f8f9fa;">
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>AWS Amplify</strong></td>
+      <td style="padding: 0.875rem;">Hosting for the Next.js web application with automatic CI/CD</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Amazon API Gateway</strong></td>
+      <td style="padding: 0.875rem;">Gateway to receive HTTP requests from the Frontend</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>AWS Lambda</strong></td>
+      <td style="padding: 0.875rem;">Run Node.js functions for numerology calculation and PDF rendering</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Amazon DynamoDB</strong></td>
+      <td style="padding: 0.875rem;">High-speed NoSQL database for storing search history</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Amazon S3</strong></td>
+      <td style="padding: 0.875rem;">Object Storage for secure PDF report storage</td>
+    </tr>
+    <tr style="background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Amazon SES</strong></td>
+      <td style="padding: 0.875rem;">Automated email service with PDF attachment</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">Workflow</h3>
+
+<ol style="margin-bottom: 1.5rem; padding-left: 1.5rem;">
+  <li style="margin-bottom: 0.5rem;">Customer enters Full Name and Birthdate on the Next.js interface</li>
+  <li style="margin-bottom: 0.5rem;">Frontend sends data through Amazon API Gateway</li>
+  <li style="margin-bottom: 0.5rem;">AWS Lambda Function receives the request and calculates personal numbers</li>
+  <li style="margin-bottom: 0.5rem;">Lambda calls the PDF generation library to render the report</li>
+  <li style="margin-bottom: 0.5rem;">Request payload is recorded in Amazon DynamoDB</li>
+  <li style="margin-bottom: 0.5rem;">The generated PDF is uploaded to an Amazon S3 bucket</li>
+  <li style="margin-bottom: 0.5rem;">Lambda calls Amazon SES to send the report email to the user</li>
+</ol>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">5. Budget Estimation</h2>
+
+<p style="margin-bottom: 1rem;">Because the system is fully Serverless, the estimated monthly maintenance cost during the first year is <strong>extremely low</strong> thanks to the AWS Free Tier:</p>
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+  <thead style="background-color: #3498db; color: white;">
+    <tr>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Service</th>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Free Tier Limit</th>
+      <th style="padding: 0.875rem; text-align: left; font-weight: 600;">Cost</th>
+    </tr>
+  </thead>
+  <tbody style="background-color: #f8f9fa;">
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>AWS Lambda</strong></td>
+      <td style="padding: 0.875rem;">1 million requests/month</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Amazon API Gateway</strong></td>
+      <td style="padding: 0.875rem;">1 million REST API calls/month</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Amazon DynamoDB</strong></td>
+      <td style="padding: 0.875rem;">25GB storage, 25 WCU/RCU</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6; background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>Amazon S3</strong></td>
+      <td style="padding: 0.875rem;">5GB Standard storage</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+    <tr style="border-bottom: 1px solid #dee2e6;">
+      <td style="padding: 0.875rem;"><strong>Amazon SES</strong></td>
+      <td style="padding: 0.875rem;">62,000 emails/month</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+    <tr style="background-color: #ffffff;">
+      <td style="padding: 0.875rem;"><strong>AWS Amplify</strong></td>
+      <td style="padding: 0.875rem;">1000 build minutes/month, 5GB storage</td>
+      <td style="padding: 0.875rem; color: #27ae60; font-weight: bold;">$0</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="background-color: #e8f6f3; border-left: 4px solid #27ae60; padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;">
+  <strong style="color: #27ae60;">Estimated Total Cost: ~$0/month</strong> during the initial phase
+</div>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">6. Risk Assessment</h2>
+
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">Risk 1: Amazon SES Sandbox</h3>
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+  <tr style="background-color: #fff3cd; border-left: 4px solid #ffc107;">
+    <td style="padding: 0.875rem;">
+      <strong>Issue:</strong> Email sending capability of Amazon SES in Sandbox mode is limited
+    </td>
+  </tr>
+  <tr style="background-color: #d4edda; border-left: 4px solid #28a745;">
+    <td style="padding: 0.875rem;">
+      <strong>Solution:</strong> Request AWS Support to exit Sandbox mode and verify the domain before public launch
+    </td>
+  </tr>
+</table>
+
+<h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 1.75rem; margin-bottom: 0.875rem; color: #34495e;">Risk 2: Lambda Cold Start</h3>
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+  <tr style="background-color: #fff3cd; border-left: 4px solid #ffc107;">
+    <td style="padding: 0.875rem;">
+      <strong>Issue:</strong> AWS Lambda cold start delays when there is no recent traffic, slowing PDF generation
+    </td>
+  </tr>
+  <tr style="background-color: #d4edda; border-left: 4px solid #28a745;">
+    <td style="padding: 0.875rem;">
+      <strong>Solution:</strong> Optimize Node.js code, use lightweight PDF libraries, and consider Provisioned Concurrency if needed during scaling
+    </td>
+  </tr>
+</table>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">7. Expected Outcomes</h2>
+
+<ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Complete Serverless platform with near $0 operating cost
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    System automatically scales when traffic is high
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    PDF reports are generated and emailed within seconds
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Gen Z-friendly interface
+  </li>
+</ul>
+
+</div>

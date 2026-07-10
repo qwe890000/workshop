@@ -1,40 +1,37 @@
 ---
 title: "Báo cáo thực tập"
-date: 2026-08-07
+date: 2024-01-01
 weight: 1
 chapter: false
+pre: " <b> 0. </b> "
 ---
 
-# Báo cáo thực tập
-### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Quốc Vượng
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50; text-align: left; padding-left: 0.25rem;">
 
-&emsp; **Số điện thoại:** 0337306460
+<h1 style="font-size: 2rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 0.75rem; color: #2c3e50;">Báo cáo thực tập</h1>
 
-&emsp; **Email:** nguyengranger04@gmail.com
-
-&emsp; **Trường:** Đại học Công nghệ TP.HCM
-
-&emsp; **Ngành:** Công nghệ thông tin
-
-&emsp; **Lớp:** AWS042026
-
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Vietnam
-
-&emsp; **Vị trí thực tập:** FCJ Cloud Intern
-
-&emsp; **Thời gian thực tập:** Từ ngày 17/04/2026 đến ngày 12/07/2026
+<p style="margin-bottom: 1.25rem;"><strong>Họ và tên:</strong> Trần Mỹ Tâm</p>
+<p style="margin-bottom: 1.25rem;"><strong>Số điện thoại:</strong> 0393262661</p>
+<p style="margin-bottom: 1.25rem;"><strong>Email:</strong> tranmytam9939@gmail.com</p>
+<p style="margin-bottom: 1.25rem;"><strong>Trường:</strong> Trường Đại học Công nghệ TP.HCM - HUTECH</p>
+<p style="margin-bottom: 1.25rem;"><strong>Ngành:</strong> Công nghệ thông tin</p>
+<p style="margin-bottom: 1.25rem;"><strong>Lớp:</strong> 22DTHB4</p>
+<p style="margin-bottom: 1.25rem;"><strong>Công ty thực tập:</strong> Công ty TNHH Amazon Web Services Vietnam</p>
+<p style="margin-bottom: 1.25rem;"><strong>Vị trí thực tập:</strong> FCJ Cloud Intern</p>
+<p style="margin-bottom: 1.25rem;"><strong>Thời gian thực tập:</strong> Từ ngày 18/04/2026 đến ngày 12/07/2026</p>
 
 ![Ảnh đại diện của bạn](/images/avatar.png)
 
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Nội dung báo cáo</h2>
 
+<ol style="margin-bottom: 1.5rem; padding-left: 1.5rem;">
+  <li style="margin-bottom: 0.75rem;"><a href="1-Worklog/" style="color: #2c3e50; text-decoration: none;"><strong>Nhật ký công việc</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="2-Proposal/" style="color: #2c3e50; text-decoration: none;"><strong>Bản đề xuất</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="3-BlogsTranslated/" style="color: #2c3e50; text-decoration: none;"><strong>Các bài blogs đã dịch</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="4-EventParticipated/" style="color: #2c3e50; text-decoration: none;"><strong>Các sự kiện đã tham gia</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="5-Workshop/" style="color: #2c3e50; text-decoration: none;"><strong>Workshop</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="6-Self-evaluation/" style="color: #2c3e50; text-decoration: none;"><strong>Tự đánh giá</strong></a></li>
+  <li style="margin-bottom: 0.75rem;"><a href="7-Feedback/" style="color: #2c3e50; text-decoration: none;"><strong>Chia sẻ, đóng góp ý kiến</strong></a></li>
+</ol>
 
-### Nội dung báo cáo
-
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [Các bài blogs đã dịch](3-BlogsTranslated/)
-4.  [Các events đã tham gia](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Tự đánh giá](6-Self-evaluation/)
-7.  [Chia sẻ, đóng góp ý kiến](7-Feedback/)
+</div>

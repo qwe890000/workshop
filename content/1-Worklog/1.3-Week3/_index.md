@@ -1,16 +1,38 @@
 ---
 title: "Week 3 Worklog"
-date: 2026-01-01
-weight: 3
+date: 2024-01-01
+weight: 1
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
+{{% /notice %}}
+
+### Week 3 Objectives:
+
+* Complete Module 01-Lab09 and Module 02-01, 02-02
+* Learn about AWS Support, VPC, Multi-VPC
 
 ### Tasks to be carried out this week:
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - Learning Module 01-Lab09: Introduction to AWS Support Plans and Support Case Types. | 04/05/2026 | 04/05/2026 | https://cloudjourney.awsstudygroup.com |
-| 3 | - Learning Module 01-Lab09: Modifying and Managing AWS Support Cases. | 05/05/2026 | 05/05/2026 | https://cloudjourney.awsstudygroup.com |
-| 4 | - Learning Module 02-01: Amazon Virtual Private Cloud (VPC) theory. | 06/05/2026 | 06/05/2026 | |
-| 5 | - Practicing creating a VPC on the AWS Console. | 07/05/2026 | 07/05/2026 | |
-| 6 | - Learning Module 02-02: VPC Security and exploring Multi-VPC features. | 08/05/2026 | 08/05/2026 | |
+| 2   | - Complete Module 01-Lab09: Getting Help with AWS Support | 02/05/2026 | 02/05/2026 | <https://000009.awsstudygroup.com/> |
+| 3   | - Complete Module 02-01: VPC <br>&emsp; + Create VPC, Subnet, Internet Gateway <br>&emsp; + Route Table, NAT Gateway | 03/05/2026 | 03/05/2026 | <https://000003.awsstudygroup.com/> |
+| 4   | - Complete Module 02-02: Multi-VPC <br>&emsp; + VPC Peering <br>&emsp; + Transit Gateway | 04/05/2026 | 04/05/2026 | <https://000003.awsstudygroup.com/> <https://000092.awsstudygroup.com/> |
+| 5   | - Practice creating VPC with components: <br>&emsp; + Public/Private Subnet <br>&emsp; + Security Group, NACL | 05/05/2026 | 06/05/2026 | <https://000003.awsstudygroup.com/> <https://000092.awsstudygroup.com/> |
+| 6   | - Practice Multi-VPC connections: <br>&emsp; + VPC Peering between VPCs <br>&emsp; + Transit Gateway | 07/05/2026 | 08/05/2026 | <https://000003.awsstudygroup.com/> |
+
+
+### Week 3 Achievements:
+
+* Completed Module 01-Lab09 on AWS Support.
+* Mastered VPC knowledge:
+  * Created VPC with Public/Private Subnet
+  * Configured Internet Gateway, NAT Gateway
+  * Set up Route Tables
+* Understood and implemented Multi-VPC architecture:
+  * Connected VPC Peering between VPCs
+  * Used Transit Gateway for hub connectivity
+* Applied security with Security Groups and NACLs.

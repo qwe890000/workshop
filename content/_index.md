@@ -1,6 +1,6 @@
 ---
 title: "Internship Report"
-date: 2026-08-07
+date: 2024-01-01
 weight: 1
 chapter: false
 ---
@@ -8,26 +8,28 @@ chapter: false
     
 # Internship Report
 
-
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
+{{% /notice %}}
 
 ### Student Information:
-&emsp; **Full Name:** Nguyen Quoc Vuong
+&emsp; **Full Name:** Tran My Tam
 
-&emsp; **Phone Number:** 0337306460  
+&emsp; **Phone Number:** 0393262661
 
-&emsp; **Email:** nguyengranger04@gmail.com
+&emsp; **Email:** tranmytam9939@gmail.com
 
-&emsp; **University:** Ho Chi Minh City University of Technology (HUTECH)
+&emsp; **University:** Ho Chi Minh City University of Technology - HUTECH
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** AWS042026
+&emsp; **Class:** 22DTHB4
 
 &emsp; **Internship Company:** Amazon Web Services Vietnam Co., Ltd.
 
 &emsp; **Internship Position:** FCJ Cloud Intern
 
-&emsp; **Internship Duration:** From 17/04/2026 to 12/07/2026
+&emsp; **Internship Duration:** From 18/04/2026 to 12/07/2026
 
 ![Your profile picture](/images/avatar.png)
 

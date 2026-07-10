@@ -1,108 +1,52 @@
 ---
 title: "Blog 3"
-date: 2026-01-01
-weight: 1
+date: 2024-01-01
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Tự động hóa việc Provision Oracle Database@AWS bằng Terraform
+{{% notice warning %}}
+⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+{{% /notice %}}
 
-Khi cần vận hành Oracle Database hiệu năng cao trên đám mây, Oracle Database@AWS (ODB@AWS) hiện là một trong những giải pháp mạnh mẽ nhất. Dịch vụ này mang Exadata – nền tảng phần cứng cơ sở dữ liệu tối ưu nhất của Oracle – đặt trực tiếp bên trong trung tâm dữ liệu của AWS. Nhờ đó, hệ thống đạt được độ trễ mạng cực thấp và khả năng tích hợp sâu sắc với các dịch vụ native của AWS như Amazon S3, AWS KMS, Amazon EC2, hay Amazon EKS.
 
-Tuy nhiên, việc thiết lập thủ công một hạ tầng phức tạp bao gồm ODB Network, Exadata Infrastructure, cho đến VM Cluster thông qua giao diện Console tốn rất nhiều thời gian và tiềm ẩn nguy cơ sai sót cao. Đó là lý do vì sao Infrastructure as Code (IaC) với cụ thể là Terraform trở thành công cụ đắc lực giúp bạn tự động hóa toàn bộ quy trình này một cách đáng tin cậy.
+# Blog 3
 
-Trong bài viết mới trên AWS Database Blog, hai tác giả Javeed Mohammed và Sharath Chandra Kampili đã hướng dẫn chi tiết cách hiện thực hóa giải pháp trên. Bài viết dưới đây sẽ tóm tắt lại các điểm cốt lõi và quy trình triển khai bằng code.
+# Xây dựng hệ thống Thần Số Học (LunaGENZ) trên kiến trúc Serverless AWS kết hợp GenAI
 
----
+Chào mọi người, sau một thời gian tự học và cày thì team mình cũng bắt đầu làm đồ án cuối khóa: LunaGENZ – hệ thống dùng AI để luận giải Thần số học cá nhân hóa.
 
-## 1. Tại sao nên chọn Terraform (IaC) cho Oracle Database@AWS?
+Mình viết bài này không phải để khoe, mà muốn ghi lại quá trình ra quyết định kiến trúc, kèm những lỗi đã gặp – hy vọng có ích cho bạn nào đang làm đồ án tương tự, và rất mong nhận góp ý từ các anh chị có kinh nghiệm để team rút kinh nghiệm thêm.
 
-Việc định nghĩa hạ tầng bằng mã nguồn (HCL) mang lại những lợi ích vượt trội cho doanh nghiệp:
+## 1. Vì sao chọn kiến trúc Serverless
 
-- **Tự động hóa đầu-cuối**: Loại bỏ hoàn toàn các thao tác click chuột thủ công, giảm thời gian provision hệ thống lớn từ nhiều giờ xuống chỉ còn vài phút.
-- **Nhất quán môi trường**: Đảm bảo cấu hình giữa các môi trường Phát triển (Development), Kiểm thử (Staging) và Triển khai thực tế (Production) hoàn toàn đồng nhất, loại bỏ lỗi cấu hình sai lệch (configuration drift).
-- **Quản lý phiên bản (Version Control)**: Dễ dàng lưu trữ mã nguồn hạ tầng trên Git để theo dõi lịch sử thay đổi, thực hiện review code và khôi phục nhanh chóng khi xảy ra sự cố.
+Mục tiêu ban đầu là tránh phải tự quản lý server, đồng thời giữ chi phí ở mức phù hợp với một dự án sinh viên không có doanh thu ổn định. Team chọn:
 
----
+- Frontend: Next.js, deploy qua AWS Amplify
+- Backend: API Gateway + AWS Lambda
+- Database: Amazon DynamoDB (chế độ On-demand)
 
-## 2. Kiến trúc cốt lõi của Oracle Database@AWS
+Mô hình trả tiền theo lượng dùng thực tế giúp chi phí hạ tầng trong giai đoạn test rất thấp, phù hợp với một sản phẩm chưa có người dùng thật. Đây là điểm phù hợp với bài toán cụ thể của team ở giai đoạn này, không phải là kết luận chung cho mọi dự án — khi traffic tăng, mô hình serverless cũng có những đánh đổi riêng về chi phí mà team vẫn đang tìm hiểu thêm.
 
-Để triển khai bằng Terraform, chúng ta cần nắm rõ các thành phần kiến trúc chính sẽ được khởi tạo bao gồm:
+## 2. Vấn đề Timeout và cách xử lý bằng Amazon SQS
 
-- **ODB Network**: Hạ tầng mạng chuyên dụng tạo kết nối private bảo mật và tốc độ cao giữa AWS và Oracle Cloud Infrastructure (OCI).
-- **Oracle Exadata Infrastructure**: Hệ thống phần cứng Exadata vật lý được đặt ngay trong các Availability Zone (AZ) của AWS.
-- **Exadata VM Cluster / Autonomous VM Cluster**: Cụm máy ảo phân tán chạy trên hạ tầng Exadata, nơi trực tiếp vận hành cơ sở dữ liệu Oracle của bạn.
-- **ODB Peering Connection**: Kết nối ngang hàng private giúp kết nối VPC chứa ứng dụng của bạn (EC2, EKS...) trực tiếp với ODB Network để truy vấn dữ liệu với độ trễ tối thiểu.
+Ban đầu hệ thống gọi AI sinh nội dung và xuất PDF ngay trong cùng một request. Vì các bước này tốn thời gian, hệ thống liên tục dính lỗi timeout do API Gateway giới hạn 29 giây.
 
----
+Cách team xử lý: tách luồng xử lý bằng Amazon SQS. Request từ người dùng chỉ đẩy message vào hàng đợi và trả về phản hồi "đang xử lý". Một Lambda khác chạy nền sẽ lấy message ra, gọi AI, tạo PDF, rồi gửi qua Amazon SES về email người dùng. Cách này giúp hệ thống không còn timeout và giảm rủi ro mất dữ liệu khi xử lý lỗi.
 
-## 3. Điều kiện tiên quyết trước khi triển khai (Prerequisites)
+## 3. Lựa chọn model AI
 
-Để mã nguồn Terraform có thể thực thi mượt mà, bạn cần đảm bảo hoàn tất các bước chuẩn bị sau:
+Team dùng Claude 3 Haiku qua Amazon Bedrock thay vì các model lớn hơn. Lý do là bài toán luận giải text tiếng Việt của tụi mình không đòi hỏi reasoning quá phức tạp, nên một model nhỏ, phản hồi nhanh, chi phí thấp hơn là lựa chọn hợp lý hơn so với việc dùng model mạnh nhất có thể.
 
-- **Quy trình Onboarding**: Liên hệ phía Oracle để nhận Private Offer cho dịch vụ ODB@AWS thông qua AWS Marketplace.
-- **Liên kết tài khoản**: Thực hiện liên kết thành công tài khoản AWS (AWS Account) với phân vùng tài nguyên Oracle (OCI Tenancy).
-- **Cấu hình Provider**: Cấu hình đầy đủ thông tin xác thực cho cả AWS Provider và OCI Provider trong mã nguồn Terraform để có quyền can thiệp vào tài nguyên của cả hai nền tảng.
+## 4. Bảo mật và CI/CD
 
----
+- Luồng thanh toán được tách thành một Webhook Handler riêng, độc lập với phần luận giải AI.
+- Các key nhạy cảm lưu trong AWS Secrets Manager, không hardcode trong code.
+- Toàn bộ frontend và backend được tự động deploy qua GitLab CI/CD. Theo dõi lỗi và performance bằng CloudWatch.
 
-## 4. Quy trình triển khai bằng Terraform (Tóm tắt các bước)
+## Vài điều mình và team rút ra được
 
-Hạ tầng sẽ được khởi tạo tự động theo đúng trình tự phụ thuộc của các tài nguyên thông qua các khối mã (Resource Block) chuyên dụng:
+Đây là lần đầu team áp dụng kiến trúc serverless ở mức tương đối đầy đủ, nên chắc chắn còn nhiều điểm chưa tối ưu — ví dụ việc xử lý lỗi khi Lambda xử lý nền bị fail, hay cách kiểm soát chi phí khi scale thật vẫn là những bài toán team chưa thử nghiệm ở quy mô lớn.
 
-**Bước 1: Khởi tạo ODB Network**
-
-Tạo phân vùng mạng an toàn kết nối giữa AWS và OCI:
-
-```terraform
-resource "aws_oracle_odb_network" "example" {
-  # Cấu hình dải IP (CIDR Block) và vị trí Availability Zone tương ứng
-}
-```
-
-**Bước 2: Triển khai Hạ tầng Exadata**
-
-Cấu hình phần cứng Exadata chuyên dụng nằm trong data center AWS:
-
-```terraform
-resource "aws_oracle_odb_cloud_exadata_infrastructure" "example" {
-  # Định nghĩa quy mô phần cứng và liên kết với ODB Network vừa tạo
-}
-```
-
-**Bước 3: Khởi tạo Exadata VM Cluster**
-
-Tạo môi trường ảo hóa để chuẩn bị cài đặt cấu hình Database:
-
-```terraform
-resource "aws_oracle_odb_cloud_vm_cluster" "example" {
-  # Cấu hình số lượng CPU Core, dung lượng Memory và Grid Infrastructure
-}
-```
-
-**Bước 4: Thiết lập kết nối ODB Peering**
-
-Mở đường truyền private cho phép ứng dụng từ VPC AWS truy cập thẳng vào database:
-
-```terraform
-resource "aws_oracle_odb_peering_connection" "example" {
-  # Kết nối VPC chứa ứng dụng hiện tại với hạ tầng ODB vừa thiết lập
-}
-```
-
----
-
-## 5. Đối tượng phù hợp với giải pháp này
-
-- **Database Administrator (DBA)**: Các chuyên gia dữ liệu muốn nâng cao năng lực quản trị, dịch chuyển từ vận hành thủ công sang tư duy quản lý hạ tầng hiện đại.
-- **DevOps / Cloud Engineer**: Những người chịu trách nhiệm tự động hóa luồng CI/CD cho hạ tầng, mong muốn quản lý Oracle Database đồng bộ như mọi tài nguyên Cloud khác.
-- **Doanh nghiệp Enterprise**: Các tổ chức đang có lộ trình dịch chuyển hệ thống lõi (Core workload) chạy Oracle từ On-premises lên AWS nhưng vẫn yêu cầu khắt khe về hiệu năng đỉnh cao của Exadata.
-
----
-
-## Kết luận
-
-Ứng dụng Terraform để provision Oracle Database@AWS không chỉ giúp tăng tốc độ triển khai dự án mà còn tối ưu hóa chi phí vận hành, giảm thiểu tối đa rủi ro cấu hình sai do con người gây ra. Đây là một bước đi chiến lược và chuyên nghiệp cho bất kỳ tổ chức nào muốn khai thác trọn vẹn sức mạnh tính toán của Oracle Exadata cùng sự linh hoạt của hệ sinh thái đám mây AWS.
-
-Nguồn: AWS Database Blog - Provision Oracle Database@AWS resources using Terraform.
+Do cũng là lần đầu làm một project mà liên quan đến ngoài nên cũng không bỏ qua nhiều sai sót, mong là các anh chị sẽ cùng góp gạch giúp tụi em để tụi em làm tốt hơn ạ. Em cảm ơn mọi người đã bỏ thời gian đọc bài viết này ạ.

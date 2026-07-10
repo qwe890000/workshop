@@ -1,107 +1,84 @@
 ---
 title: "Blog 3"
-date: 2026-01-01
-weight: 1
+date: 2024-01-01
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-# Automating the Provisioning of Oracle Database@AWS with Terraform
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
+{{% /notice %}}
 
-When you need to run high-performance Oracle Database in the cloud, Oracle Database@AWS (ODB@AWS) is now one of the most powerful solutions available. This service brings Exadata — Oracle's most optimized database hardware platform — directly inside AWS data centers. As a result, the system achieves extremely low network latency and deep integration with native AWS services such as Amazon S3, AWS KMS, Amazon EC2, and Amazon EKS.
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50;">
 
-However, manually setting up a complex infrastructure that spans the ODB Network, Exadata Infrastructure, and VM Cluster through the Console is time-consuming and carries a high risk of mistakes. That's why Infrastructure as Code (IaC) — specifically Terraform — becomes a powerful tool for automating this entire process reliably.
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Building LunaGENZ – A Personalized Numerology System on Serverless AWS with Generative AI</h2>
 
-In a recent post on the AWS Database Blog, authors Javeed Mohammed and Sharath Chandra Kampili walk through how to implement this solution in detail. The summary below covers the core points and the code-based deployment process.
+<p style="margin-bottom: 1rem;">After a period of self-study, our team started our final graduation project: LunaGENZ – a system that uses AI to interpret personalized numerology.</p>
 
----
-
-## 1. Why Choose Terraform (IaC) for Oracle Database@AWS?
-
-Defining infrastructure as code (HCL) delivers major benefits for organizations:
-
-- **End-to-end automation**: Completely eliminates manual clicking through the Console, cutting provisioning time for large systems from hours down to just minutes.
-- **Environment consistency**: Ensures configuration across Development, Staging, and Production environments stays fully aligned, eliminating configuration drift.
-- **Version control**: Infrastructure code can be stored in Git to track change history, enable code review, and allow fast rollback when incidents occur.
+<p style="margin-bottom: 1rem;">I am writing this post not to show off, but to document the architecture decisions and the mistakes we encountered along the way. I hope it will be useful for anyone working on a similar project, and I welcome feedback from experienced mentors to help the team improve.</p>
 
 ---
 
-## 2. Core Architecture of Oracle Database@AWS
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">1. Why We Chose Serverless Architecture</h2>
 
-To deploy with Terraform, you need to understand the main architectural components that will be provisioned:
+<p style="margin-bottom: 1rem;">The initial goal was to avoid managing servers and keep costs suitable for a student project without stable revenue. The team chose:</p>
 
-- **ODB Network**: A dedicated network infrastructure that creates a secure, high-speed private connection between AWS and Oracle Cloud Infrastructure (OCI).
-- **Oracle Exadata Infrastructure**: The physical Exadata hardware system placed directly within AWS Availability Zones (AZs).
-- **Exadata VM Cluster / Autonomous VM Cluster**: A distributed virtual machine cluster running on the Exadata infrastructure, where your Oracle database is directly operated.
-- **ODB Peering Connection**: A private peering connection that links the VPC containing your applications (EC2, EKS, etc.) directly to the ODB Network for minimal-latency data access.
+<ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Frontend: Next.js deployed via AWS Amplify
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Backend: API Gateway + AWS Lambda
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Database: Amazon DynamoDB (On-demand mode)
+  </li>
+</ul>
 
----
-
-## 3. Prerequisites Before Deployment
-
-For the Terraform code to run smoothly, make sure you complete the following preparation steps:
-
-- **Onboarding process**: Contact Oracle to receive a Private Offer for the ODB@AWS service through AWS Marketplace.
-- **Account linking**: Successfully link your AWS Account with your Oracle resource partition (OCI Tenancy).
-- **Provider configuration**: Fully configure authentication credentials for both the AWS Provider and the OCI Provider in your Terraform code so it has permission to manage resources on both platforms.
-
----
-
-## 4. Terraform Deployment Process (Step Summary)
-
-The infrastructure is automatically provisioned in the correct resource dependency order through dedicated resource blocks:
-
-**Step 1: Initialize the ODB Network**
-
-Create a secure network partition connecting AWS and OCI:
-
-```terraform
-resource "aws_oracle_odb_network" "example" {
-  # Configure the CIDR block and corresponding Availability Zone
-}
-```
-
-**Step 2: Deploy the Exadata Infrastructure**
-
-Configure the dedicated Exadata hardware residing in the AWS data center:
-
-```terraform
-resource "aws_oracle_odb_cloud_exadata_infrastructure" "example" {
-  # Define hardware scale and link it to the ODB Network created above
-}
-```
-
-**Step 3: Initialize the Exadata VM Cluster**
-
-Create the virtualized environment to prepare for database configuration:
-
-```terraform
-resource "aws_oracle_odb_cloud_vm_cluster" "example" {
-  # Configure CPU core count, memory capacity, and Grid Infrastructure
-}
-```
-
-**Step 4: Set Up the ODB Peering Connection**
-
-Open a private path allowing applications in the AWS VPC to access the database directly:
-
-```terraform
-resource "aws_oracle_odb_peering_connection" "example" {
-  # Connect the VPC containing your current application to the ODB infrastructure just set up
-}
-```
+<p style="margin-bottom: 1.5rem;">The pay-per-use model keeps infrastructure costs very low during testing, which fits a product without real users. This approach matched our specific needs at this stage, though we recognize serverless also involves trade-offs as traffic grows.</p>
 
 ---
 
-## 5. Who This Solution Is For
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">2. Timeout Issues and How We Solved Them with Amazon SQS</h2>
 
-- **Database Administrators (DBAs)**: Data professionals looking to level up their operational skills, shifting from manual operations to modern infrastructure management practices.
-- **DevOps / Cloud Engineers**: Those responsible for automating CI/CD pipelines for infrastructure, who want to manage Oracle Database the same way as any other cloud resource.
-- **Enterprises**: Organizations with a roadmap to migrate core Oracle workloads from on-premises to AWS while still demanding the peak performance of Exadata.
+<p style="margin-bottom: 1rem;">Initially, the system called AI to generate content and export a PDF in the same request. Because these steps take time, the system repeatedly hit timeout errors due to the API Gateway's 29-second limit.</p>
+
+<p style="margin-bottom: 1rem;">Our solution was to split the workflow using Amazon SQS. The user request only pushes a message to the queue and returns a "processing" response. A separate background Lambda picks up the message, calls AI, generates the PDF, and sends it to the user's email via Amazon SES. This removes the timeout issue and reduces data loss risk when errors occur.</p>
 
 ---
 
-## Conclusion
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">3. Choosing the AI Model</h2>
 
-Using Terraform to provision Oracle Database@AWS not only accelerates project deployment but also optimizes operational costs and minimizes the risk of human configuration errors. This is a strategic, professional step for any organization looking to fully harness the computing power of Oracle Exadata together with the flexibility of the AWS cloud ecosystem.
+<p style="margin-bottom: 1rem;">We used Claude 3 Haiku through Amazon Bedrock instead of larger models. The reason is simple: our Vietnamese numerology interpretation task does not require complex reasoning, so a smaller, faster, lower-cost model is a more reasonable choice than using the strongest available model.</p>
 
-Source: AWS Database Blog - Provision Oracle Database@AWS resources using Terraform.
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">4. Security and CI/CD</h2>
+
+<ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    The payment flow was separated into its own Webhook Handler, independent from the AI interpretation flow.
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    Sensitive keys are stored in AWS Secrets Manager instead of being hardcoded.
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    The entire frontend and backend are automatically deployed through GitLab CI/CD. Errors and performance are monitored with CloudWatch.
+  </li>
+</ul>
+
+---
+
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Key Takeaways</h2>
+
+<p style="margin-bottom: 1rem;">This was the first time the team applied serverless architecture at this scale, so there are still many areas to optimize. For example, error handling when the background Lambda fails, and cost control at real traffic scale are still open challenges we have not fully tested yet.</p>
+
+<p style="margin-bottom: 0;">Since this is also the first project involving external stakeholders, we know there are still many mistakes. We really appreciate everyone who took the time to read this post, and we welcome suggestions to help us improve.</p>
+
+</div>

@@ -1,18 +1,41 @@
 ---
 title: "Translated Blogs"
-date: 2026-01-01
+date: 2024-01-01
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
+{{% /notice %}}
 
-Listed here are the blogs I researched and translated during my internship, centered around serverless architecture, GenAI applications on AWS, and infrastructure automation:
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50;">
 
-###  [Blog 1 - Building a Numerology System (LunaGENZ) on a Serverless AWS Architecture with GenAI](3.1-Blog1/)
-This post documents the team's process of building LunaGENZ – an AI-powered system for personalized numerology readings – on a serverless architecture (Next.js/Amplify, API Gateway, Lambda, DynamoDB). It covers why we chose serverless to optimize costs, how we handled AI-call timeouts using Amazon SQS, why we chose Claude 3 Haiku via Amazon Bedrock, and our security (Secrets Manager) and CI/CD practices.
+<div style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">
+Translated Blogs
+</div>
 
-###  [Blog 2 - How Cara Pioneers Domain-Specific AI for Enterprise Insurance Brokerages with AWS](3.2-Blog2/)
-This post introduces Cara, an AI-native solution on AWS that automates back-office processes for insurance brokerages. It examines why general-purpose AI falls short in the insurance industry, an architecture built on Amazon EKS (orchestration, tenant isolation) and Amazon Bedrock (AI inference), and the measurable results in time saved and customer onboarding speed.
+<p style="margin-bottom: 1.5rem;">This section lists the blogs you have translated.</p>
 
-###  [Blog 3 - Automating the Provisioning of Oracle Database@AWS with Terraform](3.3-Blog3/)
-This post summarizes how to use Terraform (Infrastructure as Code) to automate the provisioning of Oracle Database@AWS (ODB@AWS), including the ODB Network, Exadata Infrastructure, VM Cluster, and ODB Peering Connection. It also outlines the prerequisites (onboarding with Oracle, linking AWS-OCI accounts) and the benefits of IaC compared to manual Console operations.
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.1-Blog1/" style="color: #2c3e50; text-decoration: none;">Blog 1 - Provision Oracle Database@AWS resources using Terraform</a>
+  </h3>
+  <p style="margin-bottom: 0;">This blog guides you through automating the deployment of Oracle Database@AWS resources using Infrastructure as Code with Terraform. You will learn how to provision ODB Network, Oracle Exadata Infrastructure, Exadata VM Cluster, Autonomous VM Cluster, and ODB Peering Connection. The article focuses on applying Terraform to standardize processes, reduce manual errors, and accelerate Oracle infrastructure deployment on AWS.</p>
+</div>
+
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.2-Blog2/" style="color: #2c3e50; text-decoration: none;">Blog 2 - Cara pioneers domain-specific AI for enterprise insurance brokerages with AWS</a>
+  </h3>
+  <p style="margin-bottom: 0;">This blog introduces how Cara built a domain-specific AI platform for enterprise insurance brokerages on AWS. The article analyzes the architecture using Amazon EKS and Amazon Bedrock, how to solve back-office automation challenges, data security, as well as real business results like time savings and increased operational efficiency.</p>
+</div>
+
+<div style="margin-bottom: 2rem; padding: 1.25rem; background-color: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px;">
+  <h3 style="font-size: 1.35rem; font-weight: 600; margin-top: 0; margin-bottom: 0.75rem; color: #2c3e50;">
+    <a href="3.3-Blog3/" style="color: #2c3e50; text-decoration: none;">Blog 3 - Building LunaGENZ – A Personalized Numerology System on Serverless AWS with Generative AI</a>
+  </h3>
+  <p style="margin-bottom: 0;">This article documents the team's process of building LunaGENZ – a system that uses AI to interpret personalized numerology – on serverless architecture (Next.js/Amplify, API Gateway, Lambda, DynamoDB). Content focuses on reasons for choosing serverless for cost optimization, how to handle AI timeout using Amazon SQS, reasons for choosing Claude 3 Haiku via Amazon Bedrock, along with security practices (Secrets Manager) and CI/CD.</p>
+</div>
+
+</div>

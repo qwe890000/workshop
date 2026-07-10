@@ -1,105 +1,69 @@
 ---
 title: "Worklog"
-date: 2026-04-18
+date: 2024-01-01
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
+{{% /notice %}}
 
-## Student Information
-- **Full Name:** Nguyen Quoc Vuong
-- **Student ID:** 2280603779
-- **Class:** 22DTHB4
-- **Major:** Software Engineering
-- **Phone Number:** 0337306460
-- **Internship Unit:** Bootcamp First Cloud AI Journey
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50;">
 
----
+<h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Worklog</h2>
 
-## Weekly Worklog
+<p style="margin-bottom: 1.25rem;">On this page, you will find the worklog documenting my internship journey at AWS Vietnam. The program lasted <strong>12 weeks</strong>, from April 18, 2026 to July 12, 2026. Below is the weekly summary:</p>
 
-Below are the details of the work performed during the internship, broken down day by day.
+<ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 1 (Apr 17 – Apr 24):</strong> <a href="{{< ref "1.1-week1" >}}" style="color: #2c3e50; text-decoration: none;">Got acquainted with FCAJ members, formed internship group, learned AWS on draw.io and attended workshop</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 2 (Apr 25 – May 01):</strong> <a href="{{< ref "1.2-week2" >}}" style="color: #2c3e50; text-decoration: none;">Registered AWS account and completed Module 01: Lab01 – Lab07</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 3 (May 02 – May 08):</strong> <a href="{{< ref "1.3-week3" >}}" style="color: #2c3e50; text-decoration: none;">Studied Module 01-Lab09 (AWS Support) and Module 02-01, 02-02: VPC, Multi-VPC</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 4 (May 09 – May 15):</strong> <a href="{{< ref "1.4-week4" >}}" style="color: #2c3e50; text-decoration: none;">Studied Module 02-03, 02-Lab03-01 and started working at the company office</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 5 (May 16 – May 22):</strong> <a href="{{< ref "1.5-week5" >}}" style="color: #2c3e50; text-decoration: none;">Learned Security Group, ACL, VPC Resource Map; created VPC, Subnet, IGW, Route Table, Security Group, EC2 Instance</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 6 (May 23 – May 29):</strong> <a href="{{< ref "1.6-week6" >}}" style="color: #2c3e50; text-decoration: none;">Managed costs with AWS Budgets, managed access with AWS IAM</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 7 (May 30 – Jun 05):</strong> <a href="{{< ref "1.7-week7" >}}" style="color: #2c3e50; text-decoration: none;">Getting Started on EC2, granting access via IAM Role, Cloud IDE and Hosting Static Website on S3</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 8 (Jun 06 – Jun 12):</strong> <a href="{{< ref "1.8-week8" >}}" style="color: #2c3e50; text-decoration: none;">Database with Amazon RDS, Lightsail, Auto Scaling on EC2 and monitoring with CloudWatch</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 9 (Jun 13 – Jun 19):</strong> <a href="{{< ref "1.9-week9" >}}" style="color: #2c3e50; text-decoration: none;">Set up Hybrid DNS with Route53, AWS CLI on EC2 and joined HA Web Application Workshop</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 10 (Jun 20 – Jun 26):</strong> <a href="{{< ref "1.10-week10" >}}" style="color: #2c3e50; text-decoration: none;">Completed Numerology project, researched Lenormand materials and designed DB with Amazon DynamoDB</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 11 (Jun 27 – Jul 03):</strong> <a href="{{< ref "1.11-week11" >}}" style="color: #2c3e50; text-decoration: none;">Completed Internship Report, Progress Tracking Form and Internship Evaluation Form</a>
+  </li>
+  <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+    <span style="position: absolute; left: 0; color: #3498db; font-weight: bold;">▸</span>
+    <strong>Week 12 (Jul 04 – Jul 12):</strong> <a href="{{< ref "1.12-week12" >}}" style="color: #2c3e50; text-decoration: none;">Submitted all forms to the company, submitted personal Workshop and wrapped up the internship</a>
+  </li>
+</ul>
 
-### Week 1 (April 17 – April 23)
-- **April 17:** Searching for members and forming an internship team.
-- **April 20:** Team meeting to deploy the LunaGenZ project, preliminary brainstorming.
-- **April 21:** Registering teamwork tools, exploring the AWS platform.
-- **April 22:** Learning and practicing drawing AWS system architectures on draw.io.
-- **April 23:** Attending the AWS workshop via the company's YouTube channel.
-
-### Week 2 (April 24 – May 01)
-- **April 24:** Registering and setting up security for an account on the AWS page.
-- **April 27:** Starting to learn Module 01: Lab01 – Lab03 (AWS Study Group).
-- **April 28:** Continuing to learn Module 01: Lab04 - Lab07 (company YouTube channel).
-- **April 30 - May 01:** Public Holidays.
-
-### Week 3 (May 04 – May 08)
-- **May 04:** Learning Module 01-Lab09: Introduction to AWS Support Plans and Support Case Types.
-- **May 05:** Learning Module 01-Lab09: Modifying and Managing AWS Support Cases.
-- **May 06:** Learning Module 02-01: Amazon Virtual Private Cloud (VPC) theory.
-- **May 07:** Practicing creating a VPC on the AWS Console.
-- **May 08:** Learning Module 02-02: VPC Security and exploring Multi-VPC features.
-
-### Week 4 (May 11 – May 15)
-- **May 11:** Learning Module 02-03: VPN, DirectConnect, Load Balancers, and Resource Scaling.
-- **May 12:** Learning Module 02-Lab03-01: In-depth introduction to Amazon VPC, Subnets, Route tables.
-- **May 13:** Deep dive into configuring Internet Gateways (IGW) and NAT Gateways.
-- **May 14:** Completing procedures and registering to work in-person at the company office.
-- **May 15:** First day working at the company office.
-
-### Week 5 (May 18 – May 22)
-- **May 18:** Approved to work at the company office for 1 day.
-- **May 19:** Learning about Security Groups, Network ACLs, and the VPC Resource Map.
-- **May 20:** Practicing creating VPCs, Subnets, Internet Gateways, Route Tables, and Security Groups.
-- **May 21:** Setting up Security Groups, network access control.
-- **May 22:** Learning to create EC2 Instances in Subnets, checking connectivity with NAT Gateways.
-
-### Week 6 (May 25 – May 29)
-- **May 25:** Approved to work at the company office for 1 day.
-- **May 26:** Participating in an internal event at the company office.
-- **May 27:** Learning how to manage AWS usage costs effectively with AWS Budgets.
-- **May 28:** Learning access management and security with AWS IAM.
-- **May 29:** Practicing IAM permissions (Creating Users, Roles) for services.
-
-### Week 7 (June 01 – June 05)
-- **June 01:** Participating in an event at the company office.
-- **June 02:** Learning "Getting Started" and deploying basic applications on Amazon EC2.
-- **June 03:** Learning how to securely grant applications access to AWS via IAM Roles.
-- **June 04:** Learning to use Cloud IDE directly in the browser with AWS Cloud9.
-- **June 05:** Practicing Static Website Hosting with Amazon S3.
-
-### Week 8 (June 08 – June 12)
-- **June 08:** Learning to create and manage databases with Amazon RDS.
-- **June 09:** Learning to optimize compute infrastructure costs with Amazon Lightsail.
-- **June 10:** Learning Automate Application Scaling with Amazon EC2 Autoscaling.
-- **June 11:** Learning to create a log and metric monitoring system with Amazon CloudWatch.
-- **June 12:** Practicing setting up alarms on the system.
-
-### Week 9 (June 15 – June 19)
-- **June 15:** Participating in an event at the company office.
-- **June 16:** Participating in the "Deploying Highly Available Web Applications" Workshop.
-- **June 17:** Learning to set up hybrid DNS between Local and Amazon VPC with Amazon Route53.
-- **June 18:** Learning how to use the AWS CLI in an EC2 environment (Windows/Ubuntu).
-- **June 19:** Practicing domain name configuration on Route53.
-
-### Week 10 (June 22 – June 26)
-- **June 22:** Starting to finalize the Numerology project (LunaGenZ).
-- **June 23:** Building the Backend, coding calculation logic in the Localhost environment.
-- **June 24:** Programming the automatic internal PDF report generation feature.
-- **June 25:** Comprehensive system testing on Localhost to ensure operational flow.
-- **June 26:** Deploying the Backend and Frontend to the AWS Serverless system.
-
-### Week 11 (June 29 – July 03)
-- **June 29:** Fixing bugs and testing the entire LunaGenZ system on AWS.
-- **June 30:** Writing the Introduction and Architecture sections of the Graduation Internship Report.
-- **July 01:** Finalizing the content of the Graduation Internship Report.
-- **July 02:** Finalizing the Internship Progress Tracking Form.
-- **July 03:** Finalizing the Internship Evaluation Form as required by the school.
-
-### Week 12 (July 06 – July 12)
-- **July 06:** Reviewing all documents and reports.
-- **July 07:** Submitting report and evaluation forms to the company portal for review.
-- **July 08:** Starting to finalize the content of the personal Workshop.
-- **July 09:** Deploying Markdown document writing for the Workshop website.
-- **July 10:** Fine-tuning the interface and reviewing the entire Workshop process.
-- **July 12:** Completing the submission of all forms, reports, and submitting the personal Workshop link to the company's system.
+</div>

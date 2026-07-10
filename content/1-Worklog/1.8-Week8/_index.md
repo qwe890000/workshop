@@ -1,16 +1,44 @@
 ---
 title: "Week 8 Worklog"
-date: 2026-01-01
-weight: 8
+date: 2024-01-01
+weight: 1
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
+{{% /notice %}}
+
+### Week 8 Objectives:
+
+* Database with Amazon RDS
+* Lightsail Container, Auto Scaling on EC2
+* CloudWatch monitoring system
+* Amazon WorkSpaces, ElastiCache
 
 ### Tasks to be carried out this week:
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - Learning to create and manage databases with Amazon RDS. | 08/06/2026 | 08/06/2026 | |
-| 3 | - Learning to optimize compute infrastructure costs with Amazon Lightsail. | 09/06/2026 | 09/06/2026 | |
-| 4 | - Learning Automate Application Scaling with Amazon EC2 Autoscaling. | 10/06/2026 | 10/06/2026 | |
-| 5 | - Learning to create a log and metric monitoring system with Amazon CloudWatch. | 11/06/2026 | 11/06/2026 | |
-| 6 | - Practicing setting up alarms on the system. | 12/06/2026 | 12/06/2026 | |
+| 2   | - Learn about Amazon RDS: <br>&emsp; + Create RDS Instance <br>&emsp; + Connect database | 06/06/2026 | 06/06/2026 | <https://000005.awsstudygroup.com/> |
+| 3   | - Practice RDS: <br>&emsp; + Multi-AZ Deployment <br>&emsp; + Read Replica | 07/06/2026 | 07/06/2026 | <https://000005.awsstudygroup.com/> |
+| 4   | - Learn about Amazon Lightsail: <br>&emsp; + Create Lightsail Instance <br>&emsp; + Manage containers | 08/06/2026 | 08/06/2026 | <https://000045.awsstudygroup.com/> <https://000046.awsstudygroup.com/> |
+| 5   | - Auto Scaling on EC2: <br>&emsp; + Create Launch Template <br>&emsp; + Auto Scaling Group | 09/06/2026 | 10/06/2026 | <https://000006.awsstudygroup.com/> |
+| 6   | - CloudWatch Monitoring: <br>&emsp; + Create Dashboard <br>&emsp; + Configure Alarms | 11/06/2026 | 12/06/2026 | <https://000008.awsstudygroup.com/> |
+
+
+### Week 8 Achievements:
+
+* Mastered Amazon RDS:
+  * Created RDS Instance (MySQL, PostgreSQL)
+  * Connected database from EC2
+  * Configured Multi-AZ Deployment and Read Replica
+* Used Amazon Lightsail Container:
+  * Created Container Service
+  * Deployed container image
+* Deployed Auto Scaling on EC2:
+  * Created Launch Template
+  * Configured Auto Scaling Group
+* Monitored with CloudWatch:
+  * Created CloudWatch Dashboard
+  * Configured Alarms for CPU, Memory

@@ -1,16 +1,40 @@
 ---
 title: "Worklog Tuần 9"
-date: 2026-01-01
-weight: 9
+date: 2024-01-01
+weight: 1
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
+{{% /notice %}}
+
+
+### Mục tiêu tuần 9:
+
+* Thiết lập Hybrid DNS với Route53
+* AWS CLI trên EC2
+* Tham gia Workshop triển khai HA Web Application
 
 ### Các công việc cần triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
-| --- | --- | --- | --- | --- |
-| 2 | - Tham gia sự kiện tại văn phòng công ty. | 15/06/2026 | 15/06/2026 | |
-| 3 | - Tham gia Workshop triển khai Highly Available Web Application. | 16/06/2026 | 16/06/2026 | https://cloudjourney.awsstudygroup.com |
-| 4 | - Học thiết lập hybrid DNS giữa Local và Amazon VPC với Amazon Route53. | 17/06/2026 | 17/06/2026 | |
-| 5 | - Học cách sử dụng AWS CLI trên môi trường EC2 (Windows/Ubuntu). | 18/06/2026 | 18/06/2026 | |
-| 6 | - Thực hành cấu hình tên miền trên Route53. | 19/06/2026 | 19/06/2026 | |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
+| 2   | - Tìm hiểu Hybrid DNS với Route53: <br>&emsp; + Tạo Hosted Zone <br>&emsp; + DNS resolution | 13/06/2026 | 13/06/2026 | <https://000010.awsstudygroup.com/> |
+| 3   | - Thực hành AWS CLI trên EC2: <br>&emsp; + Cài đặt AWS CLI <br>&emsp; + Cấu hình credentials | 14/06/2026 | 14/06/2026 | <https://000011.awsstudygroup.com/> |
+| 4   | - Thực hành AWS CLI: <br>&emsp; + S3 commands <br>&emsp; + EC2 commands | 15/06/2026 | 15/06/2026 | <https://000011.awsstudygroup.com/> |
+| 5   | - Tham gia Workshop: <br>&emsp; + Triển khai HA Web Application <br>&emsp; + Application Load Balancer | 16/06/2026 | 17/06/2026 | <https://000006.awsstudygroup.com/> |
+| 6   | - Tiếp tục Workshop: <br>&emsp; + Auto Scaling <br>&emsp; + Multi-AZ | 18/06/2026 | 19/06/2026 | <https://000006.awsstudygroup.com/> |
+
+
+### Kết quả đạt được tuần 9:
+
+* Thiết lập Hybrid DNS với Route53:
+  * Tạo Public và Private Hosted Zone
+  * Cấu hình DNS resolution giữa on-premises và AWS
+* Thành thạo AWS CLI trên EC2:
+  * Cài đặt và cấu hình AWS CLI
+  * Sử dụng S3 commands, EC2 commands
+* Tham gia Workshop triển khai HA Web Application:
+  * Triển khai Application Load Balancer
+  * Cấu hình Auto Scaling Group
+  * Thiết lập Multi-AZ deployment

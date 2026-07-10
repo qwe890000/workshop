@@ -1,30 +1,38 @@
 ---
-title : "Backend (Lambda)"
-date : 2026-01-01 
-weight : 3
-chapter : false
-pre : " <b> 5.3. </b> "
+title: "Backend Lambda"
+date: 2026-01-01
+weight: 3
+pre: " <b> 5.3. </b> "
 ---
 
-#### Triển khai Backend Thần Số Học
+<div style="font-size: 1.125rem; line-height: 1.8; color: #2c3e50; text-align: left; padding-left: 0.25rem;">
 
-Chức năng cốt lõi của LunaGenZ là tính toán các chỉ số thần số học (VD: Con số chủ đạo, Con số sứ mệnh, Con số linh hồn) dựa trên đầu vào của người dùng (Họ tên và Ngày sinh).
+<div style="background-color: #f0f7ff; border-left: 4px solid #3498db; padding: 1rem 1.25rem; border-radius: 8px; margin: 1.25rem 0; color: #1f2d3d;">
 
-Để triển khai Backend Serverless này:
+<strong>Mục tiêu:</strong> tạo backend Serverless xử lý logic thần số học, public API cho Frontend gọi, và đảm bảo CORS hoạt động ổn định.
 
-1. **Tạo AWS Lambda Function**:
-   - Truy cập AWS Management Console và mở dịch vụ Lambda.
-   - Chọn **Create function**, chọn "Author from scratch".
-   - Đặt tên hàm là `LunaGenZ-Calculation`.
-   - Chọn môi trường chạy phù hợp (VD: Node.js 20.x hoặc Python 3.12).
+</div>
 
-2. **Tải mã nguồn lên**:
-   - Nén code logic tính toán của bạn thành file `.zip`.
-   - Tải file nén này lên hàm Lambda.
+## Tổng quan
 
-3. **Cấu hình API Gateway**:
-   - Để Frontend có thể gọi hàm Lambda, bạn cần thiết lập API Gateway.
-   - Tạo một REST API hoặc HTTP API mới.
-   - Thêm phương thức POST và liên kết nó với hàm Lambda `LunaGenZ-Calculation`.
-   - Kích hoạt **CORS** để Frontend có thể gửi yêu cầu đến API này mà không bị lỗi cross-origin.
-   - Triển khai (Deploy) API vào một stage (VD: `prod`) và lưu lại đường dẫn **Invoke URL**.
+Phần này hướng dẫn bạn tạo backend bằng AWS Lambda và API Gateway. Bạn sẽ có một endpoint `/calculate` có thể nhận thông tin người dùng, tính toán các chỉ số thần số học và trả kết quả JSON.
+
+## Thứ tự thực hiện
+
+<div style="background-color: #f8f9fa; border-left: 4px solid #3498db; padding: 1rem 1.25rem; border-radius: 6px; margin: 1.25rem 0; color: #2c3e50;">
+
+1. **5.3.1 - Tạo Lambda Function** - viết hàm tính toán Life Path, Expression, Soul Urge, Personality, Birthday
+2. **5.3.2 - Cấu hình API Gateway** - tạo REST API, bật CORS, deploy stage và lấy Invoke URL
+
+</div>
+
+<div style="background-color: #e8f5e9; border-left: 4px solid #2ecc71; padding: 1rem 1.25rem; border-radius: 6px; margin: 1.5rem 0; color: #1b2e1b;">
+
+<strong>Kết quả đạt được:</strong>
+- Lambda `LunaGenZ-Calculation` đã chạy thử thành công
+- API Gateway endpoint công khai
+- Frontend có thể gọi API nhận JSON kết quả thần số học
+
+</div>
+
+</div>

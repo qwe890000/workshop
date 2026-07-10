@@ -1,16 +1,45 @@
 ---
 title: "Week 7 Worklog"
-date: 2026-01-01
-weight: 7
+date: 2024-01-01
+weight: 1
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
+{{% notice warning %}}
+⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
+{{% /notice %}}
+
+### Week 7 Objectives:
+
+* Getting Started on EC2
+* Grant access via IAM Role
+* Cloud IDE and Hosting Static Website on S3
 
 ### Tasks to be carried out this week:
+
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - Participating in an event at the company office. | 01/06/2026 | 01/06/2026 | |
-| 3 | - Learning "Getting Started" and deploying basic applications on Amazon EC2. | 02/06/2026 | 02/06/2026 | |
-| 4 | - Learning how to securely grant applications access to AWS via IAM Roles. | 03/06/2026 | 03/06/2026 | |
-| 5 | - Learning to use Cloud IDE directly in the browser with AWS Cloud9. | 04/06/2026 | 04/06/2026 | |
-| 6 | - Practicing Static Website Hosting with Amazon S3. | 05/06/2026 | 05/06/2026 | |
+| 2   | - Getting Started on EC2: <br>&emsp; + Create EC2 Instance <br>&emsp; + SSH connection | 30/05/2026 | 30/05/2026 | <https://000004.awsstudygroup.com/> |
+| 3   | - Grant access via IAM Role: <br>&emsp; + Create IAM Role for EC2 <br>&emsp; + Access S3 from EC2 | 31/05/2026 | 31/05/2026 | <https://000048.awsstudygroup.com/> |
+| 4   | - Cloud Development with AWS Cloud9: <br>&emsp; + Create Cloud9 Environment <br>&emsp; + Configuration | 01/06/2026 | 01/06/2026 | <https://000049.awsstudygroup.com/> |
+| 5   | - Learn about Amazon S3: <br>&emsp; + Create S3 Bucket <br>&emsp; + Upload Objects | 02/06/2026 | 02/06/2026 | <https://000094.awsstudygroup.com/> |
+| 6   | - Static Website Hosting on S3: <br>&emsp; + Configure Static Website <br>&emsp; + Test website | 03/06/2026 | 05/06/2026 | <https://000094.awsstudygroup.com/> <https://000130.awsstudygroup.com/> |
+
+
+### Week 7 Achievements:
+
+* Became proficient in Getting Started on EC2:
+  * Created EC2 Instance
+  * Successfully established SSH connection
+* Granted access via IAM Role:
+  * Created IAM Role for EC2 Instance
+  * Accessed S3 from EC2 using Role
+* Used AWS Cloud9:
+  * Created Cloud9 Environment
+  * Developed application on Cloud IDE
+* Mastered Amazon S3:
+  * Created S3 Bucket
+  * Uploaded and managed Objects
+* Deployed Static Website Hosting on S3:
+  * Configured bucket for hosting
+  * Successfully tested website

@@ -20,7 +20,7 @@ pre: " <b> 0. </b> "
 <p style="margin-bottom: 1.25rem;"><strong>Vị trí thực tập:</strong> FCJ Cloud Intern</p>
 <p style="margin-bottom: 1.25rem;"><strong>Thời gian thực tập:</strong> Từ ngày 18/04/2026 đến ngày 12/07/2026</p>
 
-![Ảnh đại diện của bạn](/images/avatar.png)
+![Ảnh đại diện của bạn](/images/avatar.svg)
 
 <h2 style="font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1.25rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem;">Nội dung báo cáo</h2>
 
